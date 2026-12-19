@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a3a">
+<link rel="apple-touch-icon" href="icon.192.png">
 <title>BLOCK BLAST KIN</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -2999,6 +3002,12 @@ applyBg();
 applyLang();
 updateMenu();
 checkConsent();
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
